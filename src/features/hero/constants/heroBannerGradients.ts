@@ -1,7 +1,4 @@
-/**
- * Hero background gradients are isolated here for readability and reuse.
- * Keep values in sync with the design tweaks applied in HeroBanner.
- */
+
 export const HERO_SCANLINES_GRADIENT_DARK = `repeating-linear-gradient(
   180deg,
   rgba(31, 115, 255, 0.18) 0px,

@@ -14,9 +14,28 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* ═══════════════════════════════════════════════════════
-   DARK THEME — default (data-theme="dark")
-   ═══════════════════════════════════════════════════════ */
+
+@utility hero-banner { --tw-hook: 1; }
+@utility hero-background-layers { --tw-hook: 1; }
+@utility hero-scanlines { --tw-hook: 1; }
+@utility hero-scanlines-dark { --tw-hook: 1; }
+@utility hero-scanlines-light { --tw-hook: 1; }
+@utility hero-black-overlay { --tw-hook: 1; }
+@utility hero-black-overlay-dark { --tw-hook: 1; }
+@utility hero-black-overlay-light { --tw-hook: 1; }
+@utility hero-glow-left { --tw-hook: 1; }
+@utility hero-glow-right { --tw-hook: 1; }
+@utility hero-glow-center { --tw-hook: 1; }
+@utility hero-headline { --tw-hook: 1; }
+@utility hero-subheadline { --tw-hook: 1; }
+@utility hero-secondary-cta { --tw-hook: 1; }
+@utility navbar-enroll-btn { --tw-hook: 1; }
+@utility footer-join-text { --tw-hook: 1; }
+@utility curriculum-arrow { --tw-hook: 1; }
+@utility problem-section { --tw-hook: 1; }
+@utility char { --tw-hook: 1; }
+
+
 :root,
 [data-theme="dark"] {
   --background: #0a0a0a;
@@ -57,9 +76,7 @@
   --toggle-thumb-bg:       #262626;
 }
 
-/* ═══════════════════════════════════════════════════════
-   LIGHT THEME — data-theme="light"
-   ═══════════════════════════════════════════════════════ */
+
 [data-theme="light"] {
   --background: #ffffff;
   --foreground: #171717;
@@ -77,10 +94,10 @@
   --card-bg-inner-alt:     #e8ecf6;
   --heading-color:         #0f0f11;
   --heading-muted:         #111827;
-  /* WCAG AA compliant on white backgrounds */
-  --body-color:            #52525b;   /* 7.2:1 contrast */
+  
+  --body-color:            #52525b;   
   --body-muted:            #52525b;
-  --body-subtle:           #71717a;   /* 4.6:1 contrast */
+  --body-subtle:           #71717a;   
   --label-muted:           #71717a;
   --text-dim:              rgba(0,0,0,0.55);
   --text-dimmer:           rgba(0,0,0,0.45);
@@ -100,9 +117,7 @@
   --toggle-thumb-bg:       #ffffff;
 }
 
-/* ═══════════════════════════════════════════════════════
-   BASE STYLES
-   ═══════════════════════════════════════════════════════ */
+
 body {
   background-color: var(--background);
   color: var(--foreground);
@@ -110,34 +125,98 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* ── Smooth anchor scrolling ─────────────────────────────── */
+
 html {
   scroll-behavior: smooth;
 }
 
-/* Offset anchor targets so they aren't hidden behind the sticky navbar */
+
 section[id] {
   scroll-margin-top: 80px;
 }
 
-/* Smooth transitions on all sections */
+
 section, nav, footer, div {
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-/* ═══════════════════════════════════════════════════════
-   LIGHT-MODE COMPONENT OVERRIDES
-   Target Tailwind's hardcoded utility classes since
-   they can't reference CSS variables directly.
-   ═══════════════════════════════════════════════════════ */
 
-/* ─── Sections & page chrome ──────────────────────────── */
+@keyframes sectionFadeOutArrival {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(2px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  84% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.section-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(2px);
+  transition-property: opacity, transform, filter;
+  transition-duration: 820ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform, filter;
+}
+
+.section-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.section-reveal-ease-in {
+  transition-duration: 900ms;
+  transition-timing-function: cubic-bezier(0.42, 0, 1, 1);
+}
+
+.section-reveal-ease-out {
+  transition-duration: 760ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+.section-reveal-fade-out {
+  transition: none;
+}
+
+.section-reveal-fade-out.is-visible {
+  animation: sectionFadeOutArrival 960ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-reveal,
+  .section-reveal.is-visible,
+  .section-reveal-fade-out.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+
+
 [data-theme="light"] section.bg-black,
 [data-theme="light"] footer.bg-black {
   background-color: var(--section-bg) !important;
 }
 
-/* ─── HeroBanner (light mode only) ───────────────────── */
+
 [data-theme="light"] #overview .hero-scanlines-dark,
 [data-theme="light"] #overview .hero-black-overlay-dark {
   display: none !important;
@@ -163,7 +242,7 @@ section, nav, footer, div {
   color: rgba(255, 255, 255, 0.78) !important;
 }
 
-/* ─── Navbar ──────────────────────────────────────────── */
+
 [data-theme="light"] nav.bg-black {
   background-color: var(--navbar-bg) !important;
   color: var(--navbar-text) !important;
@@ -177,12 +256,12 @@ section, nav, footer, div {
 [data-theme="light"] nav .navbar-enroll-btn {
   color: #ffffff !important;
 }
-/* Hamburger menu icon */
+
 [data-theme="light"] nav button.text-white:not(.navbar-enroll-btn) {
   color: var(--navbar-text) !important;
 }
 
-/* ─── Mobile drawer ───────────────────────────────────── */
+
 [data-theme="light"] .bg-black\/95 {
   background-color: rgba(248,249,251,0.97) !important;
 }
@@ -191,7 +270,7 @@ section, nav, footer, div {
   border-color: var(--border-subtle) !important;
 }
 
-/* ─── Theme toggle ────────────────────────────────────── */
+
 [data-theme="light"] .bg-\[\#151515\] {
   background-color: var(--toggle-track-bg) !important;
 }
@@ -200,7 +279,7 @@ section, nav, footer, div {
   box-shadow: 0 1px 4px rgba(0,0,0,0.14) !important;
 }
 
-/* ─── Headings ────────────────────────────────────────── */
+
 [data-theme="light"] .text-white {
   color: var(--heading-color);
 }
@@ -208,7 +287,7 @@ section, nav, footer, div {
   color: var(--heading-muted);
 }
 
-/* ─── Muted / body text ───────────────────────────────── */
+
 [data-theme="light"] .text-\[\#999999\],
 [data-theme="light"] .text-\[\#a1a1aa\],
 [data-theme="light"] .text-\[\#9b9ba8\] {
@@ -236,7 +315,7 @@ section, nav, footer, div {
   color: var(--text-dimmest);
 }
 
-/* ─── Card backgrounds ────────────────────────────────── */
+
 [data-theme="light"] .bg-\[\#0f0f11\] {
   background-color: var(--card-bg) !important;
 }
@@ -249,12 +328,12 @@ section, nav, footer, div {
 [data-theme="light"] .bg-\[\#0d0d10\] {
   background-color: var(--card-bg-outer) !important;
 }
-/* Testimonial card text card - overrides bg + border together */
+
 [data-theme="light"] .bg-\[\#0f0f11\].border {
   border-color: var(--border-card) !important;
 }
 
-/* ─── Subtle borders ──────────────────────────────────── */
+
 [data-theme="light"] .border-white\/\[0\.06\],
 [data-theme="light"] .border-white\/5 {
   border-color: var(--border-subtle) !important;
@@ -263,7 +342,7 @@ section, nav, footer, div {
   border-color: var(--ctrl-border) !important;
 }
 
-/* ─── Badge inner bg ──────────────────────────────────── */
+
 [data-theme="light"] .bg-\[\#161618\] {
   background-color: var(--badge-bg) !important;
 }
@@ -271,7 +350,7 @@ section, nav, footer, div {
   color: var(--badge-text) !important;
 }
 
-/* ─── All buttons — white text in light mode ──────────── */
+
 [data-theme="light"] button,
 [data-theme="light"] a[role="button"],
 [data-theme="light"] [class*="Button"],
@@ -279,14 +358,14 @@ section, nav, footer, div {
   color: #ffffff !important;
 }
 
-/* ─── Hero secondary CTA button ───────────────────────── */
+
 [data-theme="light"] .bg-\[\#1C1C1E\] {
   background-color: #e2e5f0 !important;
   color: var(--heading-color) !important;
   border-color: var(--border-subtle) !important;
 }
 
-/* ─── Subtle interaction states ───────────────────────── */
+
 [data-theme="light"] .bg-white\/5 {
   background-color: var(--ctrl-bg) !important;
 }
@@ -294,17 +373,17 @@ section, nav, footer, div {
   background-color: rgba(0,0,0,0.07) !important;
 }
 
-/* ─── Testimonial carousel controls ──────────────────── */
+
 [data-theme="light"] .text-white\/60 {
   color: var(--ctrl-icon) !important;
 }
 
-/* ─── Avatar / image borders ──────────────────────────── */
+
 [data-theme="light"] .border-black {
   border-color: var(--avatar-border) !important;
 }
 
-/* ─── Footer specifics ────────────────────────────────── */
+
 [data-theme="light"] footer .text-white\/40 {
   color: rgba(0,0,0,0.40) !important;
 }
@@ -321,66 +400,65 @@ section, nav, footer, div {
   color: #ffffff !important;
 }
 
-/* ─── FocusSkillSection ───────────────────────────────── */
+
 [data-theme="light"] .border-white\/5 {
   border-color: var(--border-subtle) !important;
 }
 
-/* ─── ProblemSection — conic-gradient text sweep ──────── */
-
-/* The heading starts dim; GSAP rotates --sweep on scroll,
-   sweeping a bright arc across the text (background-clip: text). */
-
-
-
-/* After GSAP sets data-revealed, lock in fully visible heading color */
-
-
-/* Light mode overrides */
 
 
 
 
-/* ─── CourseCurriculumSection ─────────────────────────── */
-/* Right sticky card uses bg-[#141416]/90 (opacity variant) */
+
+
+
+
+
+
+
+
+
+
+
+
 [data-theme="light"] .bg-\[\#141416\]\/90 {
   background-color: rgba(240, 243, 252, 0.97) !important;
   border-color: var(--border-subtle) !important;
 }
-/* Inactive lesson play-button circle */
+
 [data-theme="light"] .bg-white\/10 {
   background-color: rgba(0, 0, 0, 0.08) !important;
 }
-/* Inactive play icon inside circle */
+
 [data-theme="light"] .bg-white\/10 .text-white\/40,
 [data-theme="light"] .bg-white\/10 .fill-white\/40 {
   color: rgba(0, 0, 0, 0.35) !important;
   fill: rgba(0, 0, 0, 0.35) !important;
 }
-/* Lesson title text (inactive) */
+
 [data-theme="light"] .text-white\/50 {
   color: rgba(0, 0, 0, 0.45) !important;
 }
-/* Lesson title text (active) */
+
 [data-theme="light"] #curriculum .text-white\/90 {
   color: rgba(0, 0, 0, 0.82) !important;
 }
-/* Module accordion: title & duration */
+
 [data-theme="light"] .group span.text-white {
   color: var(--heading-color) !important;
 }
 [data-theme="light"] .text-\[\#a1a1aa\] {
   color: var(--body-color) !important;
 }
-/* Arrow chevrons in module accordion — invert SVG for light bg */
+
 [data-theme="light"] .curriculum-arrow {
   filter: invert(1) !important;
 }
-/* Lesson row duration text */
+
 [data-theme="light"] .text-white\/40 {
   color: rgba(0, 0, 0, 0.38) !important;
 }
-/* "Preview" badge inside curriculum */
+
 [data-theme="light"] .bg-\[\#1a2b4b\] {
   background-color: #dde8ff !important;
 }

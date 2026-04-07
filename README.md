@@ -1,36 +1,158 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PPA Landing Page
 
-## Getting Started
+A feature-driven course landing page built with Next.js 16, React 19, TypeScript, and Tailwind CSS v4.
 
-First, run the development server:
+## Tech Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- GSAP
+- Lucide React
+
+## Installation
+
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+
+### Setup
+
+```bash
+git clone <your-repository-url>
+cd wa-mac-task
+npm install
+```
+
+### Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+The project uses the App Router under `src/app` and keeps most page sections inside `src/features`. Shared primitives live under `src/shared`, while styling and providers stay in their own top-level folders.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+wa-mac-task/
+|-- public/
+|   |-- assets/
+|   |   |-- icons/
+|   |   `-- images/
+|-- src/
+|   |-- app/
+|   |   |-- layout.tsx
+|   |   |-- loading.tsx
+|   |   `-- page.tsx
+|   |-- features/
+|   |   |-- hero/
+|   |   |   |-- components/
+|   |   |   |   `-- HeroBanner.tsx
+|   |   |   |-- data/
+|   |   |   |-- constants/
+|   |   |   |-- types/
+|   |   |   `-- index.ts
+|   |   |-- problem/
+|   |   |   |-- components/
+|   |   |   |   `-- ProblemSection.tsx
+|   |   |   |-- data/
+|   |   |   |-- types/
+|   |   |   `-- index.ts
+|   |   |-- focus-skill/
+|   |   |   |-- components/
+|   |   |   |   `-- FocusSkillSection.tsx
+|   |   |   |-- data/
+|   |   |   |-- types/
+|   |   |   `-- index.ts
+|   |   |-- blueprint/
+|   |   |   |-- components/
+|   |   |   |   `-- BlueprintSection.tsx
+|   |   |   |-- data/
+|   |   |   |-- types/
+|   |   |   `-- index.ts
+|   |   |-- course-curriculum/
+|   |   |   |-- components/
+|   |   |   |   |-- CourseCurriculumSection.tsx
+|   |   |   |   |-- CourseCurriculumModule.tsx
+|   |   |   |   `-- CourseCurriculumFeatureCard.tsx
+|   |   |   |-- data/
+|   |   |   |-- types/
+|   |   |   `-- index.ts
+|   |   |-- testimonials/
+|   |   |   |-- components/
+|   |   |   |   |-- TestimonialsSection.tsx
+|   |   |   |   |-- TestimonialCard.tsx
+|   |   |   |   |-- TestimonialsHeader.tsx
+|   |   |   |   `-- TestimonialsControls.tsx
+|   |   |   |-- constants/
+|   |   |   |-- data/
+|   |   |   |-- types/
+|   |   |   `-- index.ts
+|   |   |-- pricing/
+|   |   |   |-- components/
+|   |   |   |   |-- PricingSection.tsx
+|   |   |   |   |-- PricingSummary.tsx
+|   |   |   |   |-- PricingOfferCard.tsx
+|   |   |   |   |-- GradientBorderCard.tsx
+|   |   |   |   |-- PricingTimeUnit.tsx
+|   |   |   |   `-- useCountdown.ts
+|   |   |   |-- constants/
+|   |   |   |-- data/
+|   |   |   |-- types/
+|   |   |   `-- index.ts
+|   |   `-- footer/
+|   |       |-- components/
+|   |       |   |-- FooterSection.tsx
+|   |       |   |-- ArrowButton.tsx
+|   |       |   |-- AvatarStack.tsx
+|   |       |   |-- GradientDivider.tsx
+|   |       |   `-- StudentCard.tsx
+|   |       |-- data/
+|   |       |-- types/
+|   |       `-- index.ts
+|   |-- providers/
+|   |   `-- ThemeProvider.tsx
+|   |-- shared/
+|   |   |-- components/
+|   |   |   |-- animation/
+|   |   |   |-- layout/
+|   |   |   `-- ui/
+|   |   `-- utils/
+|   |-- styles/
+|   |   `-- globals.css
+|   `-- lib/
+|       `-- utils.ts
+|-- next.config.ts
+|-- eslint.config.mjs
+|-- postcss.config.mjs
+|-- package.json
+`-- tsconfig.json
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure Notes
 
-## Deploy on Vercel
+- `src/app/page.tsx` composes the landing page from feature sections.
+- Each folder in `src/features` owns one page section and may contain colocated `data`, `types`, `constants`, hooks, or local subcomponents.
+- `src/shared/components/ui` contains reusable UI primitives such as `Badge`, `Button`, `Input`, and `Text`.
+- `src/shared/components/layout` contains shared layout elements like the navbar.
+- `public/assets` stores static images and icons used by the sections.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Development Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The project uses dynamic imports for several landing-page sections to keep composition clean inside `src/app/page.tsx`.
+- Global styles live in `src/styles/globals.css`.
+- Linting is available through `npm run lint`.

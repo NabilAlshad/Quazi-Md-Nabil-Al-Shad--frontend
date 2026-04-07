@@ -1,2 +1,3 @@
-export { CourseCurriculumSection } from "./CourseCurriculumSection"
-export * from "./courseCurriculum.data"
+export { CourseCurriculumSection } from "./components/CourseCurriculumSection"
+export * from "./data/courseCurriculum.data"
+export * from "./types/courseCurriculum.types"

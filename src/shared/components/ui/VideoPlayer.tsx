@@ -23,14 +23,14 @@ const VideoPlayer = React.forwardRef<HTMLDivElement, VideoPlayerProps>(
           </div>
         )}
         
-        {/* Play Overlay */}
+        
         <div className="absolute inset-0 flex items-center justify-center group-hover:bg-black/10 transition-colors cursor-pointer">
-          <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white shadow-xl hover:scale-105 transition-transform">
+          <div className="flex h-18 w-18 items-center justify-center rounded-full bg-white shadow-xl hover:scale-105 transition-transform">
             <Play className="h-8 w-8 ml-1 text-primary" fill="currentColor" />
           </div>
         </div>
 
-        {/* Pseudo Progress Bar */}
+        
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/30">
           <div className="h-full bg-primary w-1/3" />
         </div>

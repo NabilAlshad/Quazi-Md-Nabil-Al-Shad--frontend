@@ -19,7 +19,7 @@ export function Navbar({ className, ...props }: NavbarProps) {
     <>
       <nav
         className={cn(
-          "sticky top-0 z-50 w-full bg-black text-white h-[72px] lg:h-[92px] flex items-center",
+          "sticky top-0 z-50 w-full bg-black text-white h-18 lg:h-23 flex items-center",
           className
         )}
         style={{
@@ -33,7 +33,7 @@ export function Navbar({ className, ...props }: NavbarProps) {
       >
         <div className="container mx-auto flex h-full w-full items-center justify-between px-5 lg:px-12 relative">
 
-          {/* Left: Logo */}
+          
           <div className="flex items-center gap-3 cursor-pointer">
             {isDark ? (
               <Image
@@ -41,7 +41,7 @@ export function Navbar({ className, ...props }: NavbarProps) {
                 alt="PPA Logo"
                 width={100}
                 height={100}
-                className="object-contain w-auto h-auto max-h-[48px] lg:max-h-[60px]"
+                className="object-contain w-auto h-auto max-h-12 lg:max-h-15"
                 priority
               />
             ) : (
@@ -51,7 +51,7 @@ export function Navbar({ className, ...props }: NavbarProps) {
                   alt="PPA Symbol"
                   width={40}
                   height={40}
-                  className="object-contain w-auto h-auto max-h-[34px] lg:max-h-[40px]"
+                  className="object-contain w-auto h-auto max-h-8.5 lg:max-h-10"
                   priority
                 />
                 <Image
@@ -59,14 +59,14 @@ export function Navbar({ className, ...props }: NavbarProps) {
                   alt="PPA"
                   width={44}
                   height={22}
-                  className="object-contain w-auto h-auto max-h-[20px] lg:max-h-[24px]"
+                  className="object-contain w-auto h-auto max-h-5 lg:max-h-6"
                   priority
                 />
               </>
             )}
           </div>
 
-          {/* Center: Desktop Navigation Links */}
+          
           <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-10">
             {NAV_LINKS.map((link) => (
               <a
@@ -79,31 +79,31 @@ export function Navbar({ className, ...props }: NavbarProps) {
             ))}
           </div>
 
-          {/* Right: Controls & CTA */}
+          
           <div className="flex items-center gap-3">
-            {/* Theme Toggle */}
+            
             <div
               role="button"
               aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
               onClick={toggleTheme}
-              className="flex items-center bg-[#151515] rounded-full p-1 cursor-pointer w-[72px] h-[38px] relative select-none"
+              className="flex items-center bg-[#151515] rounded-full p-1 cursor-pointer w-18 h-9.5 relative select-none"
             >
-              {/* Moon icon — active when dark */}
+              
               <div className={cn("flex-1 flex justify-center z-10 transition-colors duration-200", isDark ? "text-white" : "text-white/30")}>
                 <Moon className="h-4 w-4" fill={isDark ? 'currentColor' : 'none'} />
               </div>
-              {/* Sun icon — active when light */}
+              
               <div className={cn("flex-1 flex justify-center z-10 transition-colors duration-200", !isDark ? "text-yellow-400" : "text-white/30")}>
                 <Sun className="h-4 w-4" fill={!isDark ? 'currentColor' : 'none'} />
               </div>
-              {/* Sliding pill indicator */}
+              
               <div
-                className="absolute w-[32px] h-[32px] bg-[#262626] rounded-full pointer-events-none shadow-sm transition-transform duration-300 ease-in-out"
+                className="absolute w-8 h-8 bg-[#262626] rounded-full pointer-events-none shadow-sm transition-transform duration-300 ease-in-out"
                 style={{ transform: isDark ? 'translateX(3px)' : 'translateX(37px)' }}
               />
             </div>
 
-            {/* Desktop Enrollment Button */}
+            
             <Button
               variant="default"
               className="navbar-enroll-btn hidden lg:inline-flex rounded-full bg-primary text-white hover:bg-primary/90 font-semibold px-7 h-11 text-[15px] transition-transform hover:scale-105"
@@ -111,7 +111,7 @@ export function Navbar({ className, ...props }: NavbarProps) {
               Enroll now
             </Button>
 
-            {/* Mobile Hamburger Menu */}
+            
             <button
               className="lg:hidden text-white p-2 rounded-full hover:bg-white/10 transition-colors"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -123,9 +123,9 @@ export function Navbar({ className, ...props }: NavbarProps) {
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
+      
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 top-[72px] z-40 bg-black/95 backdrop-blur-md flex flex-col px-6 pt-8 pb-12 gap-6">
+        <div className="lg:hidden fixed inset-0 top-18 z-40 bg-black/95 backdrop-blur-md flex flex-col px-6 pt-8 pb-12 gap-6">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}

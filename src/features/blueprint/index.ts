@@ -1,2 +1,3 @@
-export { BlueprintSection } from "./BlueprintSection"
-export * from "./blueprint.data"
+export { BlueprintSection } from "./components/BlueprintSection"
+export * from "./data/blueprint.data"
+export * from "./types/blueprint.types"

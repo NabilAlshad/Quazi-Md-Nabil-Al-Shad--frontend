@@ -17,9 +17,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = React.useState<Theme>('dark')
   const [mounted, setMounted] = React.useState(false)
 
-  // On mount: read stored preference or fall back to system preference.
-  // Until this runs the PageLoader is shown instead of children,
-  // so there is zero dark→light flash.
+  
+  
+  
   React.useEffect(() => {
     const stored = localStorage.getItem('theme') as Theme | null
     let resolved: Theme
@@ -50,8 +50,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setTheme(theme === 'dark' ? 'light' : 'dark')
   }
 
-  // Block rendering until we know the correct theme.
-  // This replaces the inline script approach and has zero performance cost.
+  
+  
   if (!mounted) {
     return <Loading />
   }

@@ -1,2 +1,3 @@
-export { FooterSection } from "./FooterSection"
-export * from "./footer.data"
+export { FooterSection } from "./components/FooterSection"
+export * from "./data/footer.data"
+export * from "./types/footer.types"

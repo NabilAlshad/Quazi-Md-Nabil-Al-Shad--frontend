@@ -31,7 +31,7 @@ export interface BadgeProps
 
 function Badge({ className, variant, showDot, dotColor, children, ...props }: BadgeProps) {
   return (
-    <div className={cn("relative inline-flex overflow-hidden rounded-full p-[1px] shadow-[0_4px_24px_rgba(31,115,255,0.15)] group/badge", className)} {...props}>
+    <div className={cn("relative inline-flex overflow-hidden rounded-full p-px shadow-[0_4px_24px_rgba(31,115,255,0.15)] group/badge", className)} {...props}>
       <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#1F73FF_50%,transparent_100%)] opacity-80" />
       <div className={cn("relative flex h-full w-full items-center justify-center rounded-full backdrop-blur-3xl", badgeVariants({ variant }))}>
         {showDot && (
