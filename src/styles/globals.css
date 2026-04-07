@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ═══════════════════════════════════════════════════════
+   DARK THEME — default (data-theme="dark")
+   ═══════════════════════════════════════════════════════ */
+:root,
+[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --primary: #1F73FF;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #000000;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+
+  --section-bg:            #000000;
+  --card-bg:               #0f0f11;
+  --card-bg-outer:         #0d0d10;
+  --card-bg-inner:         #141416;
+  --card-bg-inner-alt:     #141417;
+  --heading-color:         #ffffff;
+  --heading-muted:         rgba(255,255,255,0.95);
+  --body-color:            #a1a1aa;
+  --body-muted:            #9b9ba8;
+  --body-subtle:           #999999;
+  --label-muted:           #6b6b78;
+  --text-dim:              rgba(255,255,255,0.50);
+  --text-dimmer:           rgba(255,255,255,0.40);
+  --text-dimmest:          rgba(255,255,255,0.30);
+  --badge-bg:              #161618;
+  --badge-text:            rgba(255,255,255,0.80);
+  --border-subtle:         rgba(255,255,255,0.05);
+  --border-card:           rgba(255,255,255,0.06);
+  --navbar-bg:             #000000;
+  --navbar-text:           #ffffff;
+  --navbar-link:           rgba(255,255,255,0.80);
+  --ctrl-bg:               rgba(255,255,255,0.05);
+  --ctrl-border:           rgba(255,255,255,0.10);
+  --ctrl-icon:             rgba(255,255,255,0.60);
+  --avatar-border:         #000000;
+  --toggle-track-bg:       #151515;
+  --toggle-thumb-bg:       #262626;
+}
+
+/* ═══════════════════════════════════════════════════════
+   LIGHT THEME — data-theme="light"
+   ═══════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #1F73FF;
+  --primary-foreground: #ffffff;
+  --secondary: #000000;
+  --secondary-foreground: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+
+  --section-bg:            #f8f9fb;
+  --card-bg:               #ffffff;
+  --card-bg-outer:         #f0f2f8;
+  --card-bg-inner:         #e8ecf6;
+  --card-bg-inner-alt:     #e8ecf6;
+  --heading-color:         #0f0f11;
+  --heading-muted:         #111827;
+  /* WCAG AA compliant on white backgrounds */
+  --body-color:            #52525b;   /* 7.2:1 contrast */
+  --body-muted:            #52525b;
+  --body-subtle:           #71717a;   /* 4.6:1 contrast */
+  --label-muted:           #71717a;
+  --text-dim:              rgba(0,0,0,0.55);
+  --text-dimmer:           rgba(0,0,0,0.45);
+  --text-dimmest:          rgba(0,0,0,0.30);
+  --badge-bg:              #e4e7f3;
+  --badge-text:            #1e293b;
+  --border-subtle:         rgba(0,0,0,0.08);
+  --border-card:           rgba(0,0,0,0.06);
+  --navbar-bg:             #ffffff;
+  --navbar-text:           #0f0f11;
+  --navbar-link:           rgba(0,0,0,0.68);
+  --ctrl-bg:               rgba(0,0,0,0.05);
+  --ctrl-border:           rgba(0,0,0,0.10);
+  --ctrl-icon:             rgba(0,0,0,0.48);
+  --avatar-border:         #ffffff;
+  --toggle-track-bg:       #e0e3ef;
+  --toggle-thumb-bg:       #ffffff;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════ */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ── Smooth anchor scrolling ─────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset anchor targets so they aren't hidden behind the sticky navbar */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Smooth transitions on all sections */
+section, nav, footer, div {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* ═══════════════════════════════════════════════════════
+   LIGHT-MODE COMPONENT OVERRIDES
+   Target Tailwind's hardcoded utility classes since
+   they can't reference CSS variables directly.
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Sections & page chrome ──────────────────────────── */
+[data-theme="light"] section.bg-black,
+[data-theme="light"] footer.bg-black {
+  background-color: var(--section-bg) !important;
+}
+
+/* ─── HeroBanner (light mode only) ───────────────────── */
+[data-theme="light"] #overview .hero-scanlines-dark,
+[data-theme="light"] #overview .hero-black-overlay-dark {
+  display: none !important;
+}
+[data-theme="light"] #overview .hero-scanlines-light,
+[data-theme="light"] #overview .hero-black-overlay-light {
+  display: block !important;
+}
+
+[data-theme="dark"] #overview .hero-scanlines-light,
+[data-theme="dark"] #overview .hero-black-overlay-light {
+  display: none !important;
+}
+[data-theme="dark"] #overview .hero-scanlines-dark,
+[data-theme="dark"] #overview .hero-black-overlay-dark {
+  display: block !important;
+}
+
+[data-theme="light"] #overview .hero-headline {
+  color: #ffffff !important;
+}
+[data-theme="light"] #overview .hero-subheadline {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* ─── Navbar ──────────────────────────────────────────── */
+[data-theme="light"] nav.bg-black {
+  background-color: var(--navbar-bg) !important;
+  color: var(--navbar-text) !important;
+}
+[data-theme="light"] nav .text-white {
+  color: var(--navbar-text) !important;
+}
+[data-theme="light"] nav .text-white\/80 {
+  color: var(--navbar-link) !important;
+}
+/* Hamburger menu icon */
+[data-theme="light"] nav button.text-white {
+  color: var(--navbar-text) !important;
+}
+
+/* ─── Mobile drawer ───────────────────────────────────── */
+[data-theme="light"] .bg-black\/95 {
+  background-color: rgba(248,249,251,0.97) !important;
+}
+[data-theme="light"] .bg-black\/95 button {
+  color: var(--navbar-text) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* ─── Theme toggle ────────────────────────────────────── */
+[data-theme="light"] .bg-\[\#151515\] {
+  background-color: var(--toggle-track-bg) !important;
+}
+[data-theme="light"] .bg-\[\#262626\] {
+  background-color: var(--toggle-thumb-bg) !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.14) !important;
+}
+
+/* ─── Headings ────────────────────────────────────────── */
+[data-theme="light"] .text-white {
+  color: var(--heading-color);
+}
+[data-theme="light"] .text-white\/95 {
+  color: var(--heading-muted);
+}
+
+/* ─── Muted / body text ───────────────────────────────── */
+[data-theme="light"] .text-\[\#999999\],
+[data-theme="light"] .text-\[\#a1a1aa\],
+[data-theme="light"] .text-\[\#9b9ba8\] {
+  color: var(--body-color) !important;
+}
+[data-theme="light"] .text-\[\#6b6b78\] {
+  color: var(--label-muted) !important;
+}
+[data-theme="light"] .text-white\/80 {
+  color: var(--body-color);
+}
+[data-theme="light"] .text-white\/70 {
+  color: var(--body-muted);
+}
+[data-theme="light"] .text-white\/60 {
+  color: var(--body-subtle);
+}
+[data-theme="light"] .text-white\/50 {
+  color: var(--text-dim);
+}
+[data-theme="light"] .text-white\/40 {
+  color: var(--text-dimmer);
+}
+[data-theme="light"] .text-white\/30 {
+  color: var(--text-dimmest);
+}
+
+/* ─── Card backgrounds ────────────────────────────────── */
+[data-theme="light"] .bg-\[\#0f0f11\] {
+  background-color: var(--card-bg) !important;
+}
+[data-theme="light"] .bg-\[\#141416\] {
+  background-color: var(--card-bg-inner) !important;
+}
+[data-theme="light"] .bg-\[\#141417\] {
+  background-color: var(--card-bg-inner-alt) !important;
+}
+[data-theme="light"] .bg-\[\#0d0d10\] {
+  background-color: var(--card-bg-outer) !important;
+}
+/* Testimonial card text card - overrides bg + border together */
+[data-theme="light"] .bg-\[\#0f0f11\].border {
+  border-color: var(--border-card) !important;
+}
+
+/* ─── Subtle borders ──────────────────────────────────── */
+[data-theme="light"] .border-white\/\[0\.06\],
+[data-theme="light"] .border-white\/5 {
+  border-color: var(--border-subtle) !important;
+}
+[data-theme="light"] .border-white\/10 {
+  border-color: var(--ctrl-border) !important;
+}
+
+/* ─── Badge inner bg ──────────────────────────────────── */
+[data-theme="light"] .bg-\[\#161618\] {
+  background-color: var(--badge-bg) !important;
+}
+[data-theme="light"] .bg-\[\#161618\] .text-white\/80 {
+  color: var(--badge-text) !important;
+}
+
+/* ─── All buttons — white text in light mode ──────────── */
+[data-theme="light"] button,
+[data-theme="light"] a[role="button"],
+[data-theme="light"] [class*="Button"],
+[data-theme="light"] [class*="btn"] {
+  color: #ffffff !important;
+}
+
+/* ─── Hero secondary CTA button ───────────────────────── */
+[data-theme="light"] .bg-\[\#1C1C1E\] {
+  background-color: #e2e5f0 !important;
+  color: var(--heading-color) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* ─── Subtle interaction states ───────────────────────── */
+[data-theme="light"] .bg-white\/5 {
+  background-color: var(--ctrl-bg) !important;
+}
+[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(0,0,0,0.07) !important;
+}
+
+/* ─── Testimonial carousel controls ──────────────────── */
+[data-theme="light"] .text-white\/60 {
+  color: var(--ctrl-icon) !important;
+}
+
+/* ─── Avatar / image borders ──────────────────────────── */
+[data-theme="light"] .border-black {
+  border-color: var(--avatar-border) !important;
+}
+
+/* ─── Footer specifics ────────────────────────────────── */
+[data-theme="light"] footer .text-white\/40 {
+  color: rgba(0,0,0,0.40) !important;
+}
+[data-theme="light"] footer .text-white\/50 {
+  color: rgba(0,0,0,0.50) !important;
+}
+[data-theme="light"] footer a.text-white\/60 {
+  color: rgba(0,0,0,0.55) !important;
+}
+[data-theme="light"] footer a.text-white\/60:hover {
+  color: var(--heading-color) !important;
+}
+
+/* ─── FocusSkillSection ───────────────────────────────── */
+[data-theme="light"] .border-white\/5 {
+  border-color: var(--border-subtle) !important;
+}
+
+/* ─── ProblemSection — conic-gradient text sweep ──────── */
+
+/* The heading starts dim; GSAP rotates --sweep on scroll,
+   sweeping a bright arc across the text (background-clip: text). */
+
+
+
+/* After GSAP sets data-revealed, lock in fully visible heading color */
+
+
+/* Light mode overrides */
+
+
+
+
+/* ─── CourseCurriculumSection ─────────────────────────── */
+/* Right sticky card uses bg-[#141416]/90 (opacity variant) */
+[data-theme="light"] .bg-\[\#141416\]\/90 {
+  background-color: rgba(240, 243, 252, 0.97) !important;
+  border-color: var(--border-subtle) !important;
+}
+/* Inactive lesson play-button circle */
+[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+/* Inactive play icon inside circle */
+[data-theme="light"] .bg-white\/10 .text-white\/40,
+[data-theme="light"] .bg-white\/10 .fill-white\/40 {
+  color: rgba(0, 0, 0, 0.35) !important;
+  fill: rgba(0, 0, 0, 0.35) !important;
+}
+/* Lesson title text (inactive) */
+[data-theme="light"] .text-white\/50 {
+  color: rgba(0, 0, 0, 0.45) !important;
+}
+/* Module accordion: title & duration */
+[data-theme="light"] .group span.text-white {
+  color: var(--heading-color) !important;
+}
+[data-theme="light"] .text-\[\#a1a1aa\] {
+  color: var(--body-color) !important;
+}
+/* Arrow chevrons in module accordion — invert SVG for light bg */
+[data-theme="light"] .curriculum-arrow {
+  filter: invert(1) !important;
+}
+/* Lesson row duration text */
+[data-theme="light"] .text-white\/40 {
+  color: rgba(0, 0, 0, 0.38) !important;
+}
+/* "Preview" badge inside curriculum */
+[data-theme="light"] .bg-\[\#1a2b4b\] {
+  background-color: #dde8ff !important;
+}
+[data-theme="light"] .text-\[\#558eff\] {
+  color: #1952cc !important;
+}
