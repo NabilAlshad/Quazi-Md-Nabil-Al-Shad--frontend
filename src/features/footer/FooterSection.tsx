@@ -41,7 +41,7 @@ function StudentCard() {
     >
       <div className="flex flex-col gap-2">
         <AvatarStack />
-        <p className="text-white text-[14px] font-medium leading-snug">
+        <p className="footer-join-text text-white text-[14px] font-medium leading-snug">
           Join with 5K other students
         </p>
       </div>

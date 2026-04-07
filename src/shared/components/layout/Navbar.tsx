@@ -4,12 +4,11 @@ import * as React from "react"
 import { Moon, Sun, Menu, X } from "lucide-react"
 import Image from "next/image"
 import { Button } from "../ui/Button"
-import { Text } from "../ui/Text"
 import { cn } from "../../utils/cn"
 import { useTheme } from "../../../providers/ThemeProvider"
 import { NAV_LINKS } from "./navbar.data"
 
-export interface NavbarProps extends React.HTMLAttributes<HTMLElement> {}
+export type NavbarProps = React.HTMLAttributes<HTMLElement>
 
 export function Navbar({ className, ...props }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = React.useState(false)
@@ -36,14 +35,35 @@ export function Navbar({ className, ...props }: NavbarProps) {
 
           {/* Left: Logo */}
           <div className="flex items-center gap-3 cursor-pointer">
-            <Image
-              src={isDark ? "/assets/images/logo.svg" : "/assets/icons/logo-light.svg"}
-              alt="PPA Logo"
-              width={100}
-              height={100}
-              className="object-contain w-auto h-auto max-h-[48px] lg:max-h-[60px]"
-              priority
-            />
+            {isDark ? (
+              <Image
+                src="/assets/images/logo.svg"
+                alt="PPA Logo"
+                width={100}
+                height={100}
+                className="object-contain w-auto h-auto max-h-[48px] lg:max-h-[60px]"
+                priority
+              />
+            ) : (
+              <>
+                <Image
+                  src="/assets/icons/logo-light.svg"
+                  alt="PPA Symbol"
+                  width={40}
+                  height={40}
+                  className="object-contain w-auto h-auto max-h-[34px] lg:max-h-[40px]"
+                  priority
+                />
+                <Image
+                  src="/assets/icons/ppa-wordmark-light.svg"
+                  alt="PPA"
+                  width={44}
+                  height={22}
+                  className="object-contain w-auto h-auto max-h-[20px] lg:max-h-[24px]"
+                  priority
+                />
+              </>
+            )}
           </div>
 
           {/* Center: Desktop Navigation Links */}
@@ -86,7 +106,7 @@ export function Navbar({ className, ...props }: NavbarProps) {
             {/* Desktop Enrollment Button */}
             <Button
               variant="default"
-              className="hidden lg:inline-flex rounded-full bg-primary text-white hover:bg-primary/90 font-semibold px-7 h-11 text-[15px] transition-transform hover:scale-105"
+              className="navbar-enroll-btn hidden lg:inline-flex rounded-full bg-primary text-white hover:bg-primary/90 font-semibold px-7 h-11 text-[15px] transition-transform hover:scale-105"
             >
               Enroll now
             </Button>
@@ -118,7 +138,7 @@ export function Navbar({ className, ...props }: NavbarProps) {
           ))}
           <Button
             variant="default"
-            className="mt-4 w-full rounded-full bg-primary text-white font-semibold h-12 text-[16px]"
+            className="navbar-enroll-btn mt-4 w-full rounded-full bg-primary text-white font-semibold h-12 text-[16px]"
             onClick={() => setMobileOpen(false)}
           >
             Enroll now

@@ -54,7 +54,7 @@ export function CourseCurriculumSection() {
               >
                 <button
                   onClick={() => toggleModule(mod.id)}
-                  className="flex items-center justify-between w-full text-left focus:outline-none group"
+                  className="flex items-center justify-between w-full text-left focus:outline-none group cursor-pointer"
                 >
                   <div className="flex flex-col gap-1 pr-3">
                     <span className="text-white font-medium text-[14px] sm:text-[16px] md:text-[17px] tracking-wide group-hover:text-white/80 transition-colors leading-snug">
